@@ -49,6 +49,12 @@ ruby bin/rails test
 
 Las pruebas del modelo comprueban el guardado y las validaciones. Las pruebas de integración recorren el CRUD, la confirmación de eliminación, la presentación de errores y la búsqueda.
 
+Para comprobar el recorrido desde el navegador, ejecutá las pruebas de sistema. Necesitás Google Chrome instalado; Selenium lo ejecuta sin abrir una ventana.
+
+```powershell
+ruby bin/rails test:system
+```
+
 ## Recorrido para la demostración
 
 1. Abrí **Nuevo contacto**, ingresá un nombre y un correo, y guardá. El contacto aparece en el listado.
