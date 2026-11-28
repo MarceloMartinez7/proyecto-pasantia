@@ -16,6 +16,9 @@ p { line-height: 1.55; }
 .page-head, .actions, .contacts li { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .page-head, .contacts li { justify-content: space-between; }
 .page-head { margin-bottom: 1.5rem; }
+.contact-search { margin-bottom: 1.5rem; }
+.contact-search label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.contact-search input[type=search] { width: min(100%, 24rem); padding: .65rem; border: 1px solid #839a95; border-radius: .4rem; font: inherit; }
 .page-head h1, .editor p { margin: 0; }
 .panel { background: white; border: 1px solid #cad8d4; border-radius: .75rem; }
 .empty { text-align: center; padding: 3rem 1.25rem; }

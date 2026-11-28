@@ -3,7 +3,8 @@ class ContactsController < ApplicationController
   around_action :use_spanish
 
   def index
-    @contacts = Contact.order(:name, :id).to_a
+    @query = params.permit(:q)[:q].to_s.strip
+    @contacts = Contact.search(@query).order(:name, :id).to_a
   end
 
   def new

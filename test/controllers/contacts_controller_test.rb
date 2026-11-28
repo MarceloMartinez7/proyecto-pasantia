@@ -1,6 +1,25 @@
 require "test_helper"
 
 class ContactsControllerTest < ActionDispatch::IntegrationTest
+  test "busca por nombre o correo y permite volver al listado" do
+    Contact.create!(name: "Ana López", email: "ventas_norte@example.com")
+    Contact.create!(name: "Luis", email: "ventas-sur@example.com")
+
+    [ "  LÓPEZ ", "VENTAS_" ].each do |query|
+      get root_path, params: { q: query }
+      assert_response :success
+      assert_select ".contacts li", count: 1
+      assert_select ".contacts strong", text: "Ana López"
+    end
+
+    get root_path, params: { q: "%" }
+    assert_select "h2", text: "Sin resultados"
+    assert_select "a[href=?]", root_path, text: "Limpiar búsqueda"
+
+    get root_path
+    assert_select ".contacts li", count: 2
+  end
+
   test "gestiona un contacto desde la agenda" do
     get root_path
     assert_response :success

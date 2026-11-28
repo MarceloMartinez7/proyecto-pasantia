@@ -2,10 +2,23 @@
   <h1>Contactos</h1>
   <%= link_to "Nuevo contacto", new_contact_path, class: "button primary" %>
 </div>
+<%= form_with url: root_path, method: :get, class: "contact-search", role: "search" do |form| %>
+  <%= form.label :q, "Buscar por nombre o correo", for: "q" %>
+  <div class="actions">
+    <%= form.search_field :q, id: "q", value: @query %>
+    <%= form.submit "Buscar", name: nil, class: "button primary" %>
+    <% if @query.present? %><%= link_to "Limpiar búsqueda", root_path %><% end %>
+  </div>
+<% end %>
 <% if @contacts.empty? %>
   <section class="panel empty">
-    <h2>Tu agenda está vacía</h2>
-    <p>Elegí «Nuevo contacto» para guardar el primer nombre y correo.</p>
+    <% if @query.present? %>
+      <h2>Sin resultados</h2>
+      <p>No encontramos contactos para «<%= @query %>».</p>
+    <% else %>
+      <h2>Tu agenda está vacía</h2>
+      <p>Elegí «Nuevo contacto» para guardar el primer nombre y correo.</p>
+    <% end %>
   </section>
 <% else %>
   <ul class="panel contacts">
