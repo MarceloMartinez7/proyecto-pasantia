@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   scan_ruby:
@@ -15,14 +15,16 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Install gems for Linux
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
 
       - name: Scan for common Rails security vulnerabilities using static analysis
-        run: bin/brakeman --no-pager
+        run: ruby bin/brakeman --no-pager
       
       - name: Scan for known security vulnerabilities in gems used
-        run: bin/bundler-audit
+        run: ruby bin/bundler-audit
       
   scan_js:
     runs-on: ubuntu-latest
@@ -33,11 +35,14 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Install gems for Linux
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
 
       - name: Scan for security vulnerabilities in JavaScript dependencies
-        run: bin/importmap audit
+        if: hashFiles('config/importmap.rb') != '' && hashFiles('bin/importmap') != ''
+        run: ruby bin/importmap audit
 
   lint:
     runs-on: ubuntu-latest
@@ -49,8 +54,10 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Install gems for Linux
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
 
       - name: Prepare RuboCop cache
         uses: actions/cache@v4
@@ -63,7 +70,7 @@ jobs:
             rubocop-${{ runner.os }}-${{ env.DEPENDENCIES_HASH }}-
 
       - name: Lint code for consistent style
-        run: bin/rubocop -f github
+        run: ruby bin/rubocop -f github
 
   test:
     runs-on: ubuntu-latest
@@ -93,16 +100,18 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Install gems for Linux
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
 
       - name: Run tests
         env:
           RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/proyecto_pasantia_test
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test
+        run: ruby bin/rails db:test:prepare test
 
   system-test:
     runs-on: ubuntu-latest
@@ -132,16 +141,18 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+      - name: Install gems for Linux
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
 
       - name: Run System Tests
         env:
           RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/proyecto_pasantia_test
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test:system
+        run: ruby bin/rails db:test:prepare test:system
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4
