@@ -1,0 +1,9 @@
+<% content_for :title, "Eliminar contacto · Agenda" %>
+<h1>Eliminar contacto</h1>
+<div class="panel editor">
+  <p>¿Querés eliminar a <strong><%= @contact.name %></strong> (<%= @contact.email %>) de la agenda?</p>
+  <div class="actions">
+    <%= button_to "Sí, eliminar", contact_path(@contact), method: :delete, class: "button danger" %>
+    <%= link_to "Cancelar", root_path %>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+es:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "es obligatorio."
+      invalid: "tiene un formato inválido."
+  activerecord:
+    attributes:
+      contact:
+        name: "El nombre"
+        email: "El correo"

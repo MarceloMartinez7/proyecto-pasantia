@@ -1,0 +1,16 @@
+<%= form_with model: contact, class: "panel editor" do |form| %>
+  <% if contact.errors.any? %>
+    <div class="errors" role="alert">
+      <strong>Revisá los datos del contacto</strong>
+      <ul><% contact.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+  <%= form.label :name, "Nombre" %>
+  <%= form.text_field :name, required: true, autocomplete: "name" %>
+  <%= form.label :email, "Correo electrónico" %>
+  <%= form.email_field :email, required: true, autocomplete: "email" %>
+  <div class="actions">
+    <%= form.submit "Guardar contacto", class: "button primary" %>
+    <%= link_to "Cancelar", root_path %>
+  </div>
+<% end %>

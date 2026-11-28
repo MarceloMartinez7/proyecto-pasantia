@@ -1,0 +1,22 @@
+<div class="page-head">
+  <h1>Contactos</h1>
+  <%= link_to "Nuevo contacto", new_contact_path, class: "button primary" %>
+</div>
+<% if @contacts.empty? %>
+  <section class="panel empty">
+    <h2>Tu agenda está vacía</h2>
+    <p>Elegí «Nuevo contacto» para guardar el primer nombre y correo.</p>
+  </section>
+<% else %>
+  <ul class="panel contacts">
+    <% @contacts.each do |contact| %>
+      <li>
+        <div><strong><%= contact.name %></strong><span class="email"><%= contact.email %></span></div>
+        <div class="actions">
+          <%= link_to "Editar", edit_contact_path(contact) %>
+          <%= link_to "Eliminar", confirm_destroy_contact_path(contact), class: "danger-link" %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
