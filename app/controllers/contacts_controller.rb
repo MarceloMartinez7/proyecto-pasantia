@@ -4,6 +4,7 @@ class ContactsController < ApplicationController
 
   def index
     @query = params.permit(:q)[:q].to_s.strip
+    # El id mantiene un orden estable cuando varios contactos tienen el mismo nombre.
     @contacts = Contact.search(@query).order(:name, :id).to_a
   end
 
@@ -31,6 +32,7 @@ class ContactsController < ApplicationController
     end
   end
 
+  # Esta petición solo muestra la confirmación; destroy realiza la eliminación.
   def confirm_destroy
   end
 
@@ -41,6 +43,7 @@ class ContactsController < ApplicationController
 
   private
 
+  # Las acciones sobre un contacto inexistente responden con 404 mediante find.
   def set_contact
     @contact = Contact.find(params[:id])
   end
@@ -49,6 +52,7 @@ class ContactsController < ApplicationController
     params.expect(contact: [ :name, :email ])
   end
 
+  # Limita el idioma a esta petición y restaura el anterior al terminar.
   def use_spanish(&action)
     I18n.with_locale(:es, &action)
   end

@@ -8,9 +8,15 @@
     <%= stylesheet_link_tag :app %>
   </head>
   <body>
-    <header class="masthead"><div class="wrap"><%= link_to "Agenda de contactos", root_path %></div></header>
+    <header class="masthead">
+      <div class="wrap">
+        <%= link_to "Agenda de contactos", root_path %>
+      </div>
+    </header>
     <main class="wrap">
-      <% if notice.present? %><p role="status" class="notice"><%= notice %></p><% end %>
+      <% if notice.present? %>
+        <p role="status" class="notice"><%= notice %></p>
+      <% end %>
       <%= yield %>
     </main>
   </body>

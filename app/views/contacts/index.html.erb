@@ -7,7 +7,9 @@
   <div class="actions">
     <%= form.search_field :q, id: "q", value: @query %>
     <%= form.submit "Buscar", name: nil, class: "button primary" %>
-    <% if @query.present? %><%= link_to "Limpiar búsqueda", root_path %><% end %>
+    <% if @query.present? %>
+      <%= link_to "Limpiar búsqueda", root_path %>
+    <% end %>
   </div>
 <% end %>
 <% if @contacts.empty? %>
@@ -24,7 +26,10 @@
   <ul class="panel contacts">
     <% @contacts.each do |contact| %>
       <li>
-        <div><strong><%= contact.name %></strong><span class="email"><%= contact.email %></span></div>
+        <div>
+          <strong><%= contact.name %></strong>
+          <span class="email"><%= contact.email %></span>
+        </div>
         <div class="actions">
           <%= link_to "Editar", edit_contact_path(contact) %>
           <%= link_to "Eliminar", confirm_destroy_contact_path(contact), class: "danger-link" %>

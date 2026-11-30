@@ -2,7 +2,11 @@
   <% if contact.errors.any? %>
     <div class="errors" role="alert">
       <strong>Revisá los datos del contacto</strong>
-      <ul><% contact.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      <ul>
+        <% contact.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
     </div>
   <% end %>
   <%= form.label :name, "Nombre" %>

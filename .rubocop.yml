@@ -1,8 +1,2 @@
-# Omakase Ruby styling for Rails
+# Convenciones de Ruby y Rails compartidas por el proyecto y CI.
 inherit_gem: { rubocop-rails-omakase: rubocop.yml }
-
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
